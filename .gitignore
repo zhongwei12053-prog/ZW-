@@ -1,0 +1,11 @@
+# WorkBuddy workspace data (local only)
+.workbuddy/
+
+# temporary verification pages
+_*.html
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+*.swp
+*.log
