@@ -190,15 +190,28 @@
   /* ---------- project lightbox ---------- */
   var modal = document.getElementById('workModal');
   var lbImg = document.getElementById('lbImg');
+  var lbVideo = document.getElementById('lbVideo');
   var lbTitle = document.getElementById('lbTitle');
   var lbCat = document.getElementById('lbCat');
+  var lbFoot = document.getElementById('lbFoot');
+  var lbBox = modal ? modal.querySelector('.lightbox') : null;
   var reel = document.querySelector('.hscroll');
+
+  function stopVideo() {
+    if (!lbVideo) return;
+    try { lbVideo.pause(); } catch (err) {}
+    lbVideo.removeAttribute('src');
+    lbVideo.load();
+  }
 
   function closeWork() {
     if (!modal) return;
     modal.classList.remove('open');
     document.body.style.overflow = '';
     if (lbImg) lbImg.removeAttribute('src');
+    stopVideo();
+    if (lbBox) lbBox.classList.remove('video-mode');
+    if (lbFoot) lbFoot.textContent = '点击空白区域或按 Esc 关闭 · 长图可滚动查看';
   }
 
   document.querySelectorAll('[data-full]').forEach(function (el) {
@@ -206,11 +219,33 @@
       e.preventDefault();
       if (!modal) return;
       if (reel && el.closest('.hscroll') && reel.dataset.dragged === '1') return;
+      stopVideo();
+      if (lbBox) lbBox.classList.remove('video-mode');
+      if (lbFoot) lbFoot.textContent = '点击空白区域或按 Esc 关闭 · 长图可滚动查看';
       if (lbImg) lbImg.src = el.getAttribute('data-full');
       if (lbTitle) lbTitle.textContent = el.getAttribute('data-title') || '';
       if (lbCat) lbCat.textContent = el.getAttribute('data-cat') || '';
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+    });
+  });
+
+  document.querySelectorAll('[data-video]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!modal || !lbVideo) return;
+      if (lbImg) lbImg.removeAttribute('src');
+      if (lbBox) lbBox.classList.add('video-mode');
+      if (lbFoot) lbFoot.textContent = '点击空白区域或按 Esc 关闭 · 可拖动进度条或全屏观看';
+      if (lbTitle) lbTitle.textContent = el.getAttribute('data-title') || '';
+      if (lbCat) lbCat.textContent = el.getAttribute('data-cat') || '';
+      var poster = el.querySelector('img');
+      if (poster) lbVideo.poster = poster.getAttribute('src');
+      lbVideo.src = el.getAttribute('data-video');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var p = lbVideo.play();
+      if (p && p.catch) p.catch(function () {});
     });
   });
 

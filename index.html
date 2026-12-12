@@ -119,7 +119,7 @@
   <section class="work" id="work">
     <div class="section-head reveal">
       <h2>作品</h2>
-      <a class="more-link" href="#reel">查看全部 18 个项目 <span>↗</span></a>
+      <a class="more-link" href="#catBrowser">查看全部 22 个作品 <span>↗</span></a>
     </div>
 
     <div class="work-grid">
@@ -154,13 +154,14 @@
     <div class="cat-browser reveal" id="catBrowser">
       <div class="cat-bar">
         <div class="cat-rail" id="catRail" role="tablist" aria-label="作品分类（可左右滑动）">
-          <button class="cat-chip" type="button" role="tab" data-group="all" aria-selected="false">全部 <i>18</i></button>
+          <button class="cat-chip" type="button" role="tab" data-group="all" aria-selected="false">全部 <i>22</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="亚马逊视觉" aria-selected="false">亚马逊视觉 <i>05</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="三维渲染" aria-selected="false">三维渲染 <i>02</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="AIGC 生成" aria-selected="false">AIGC 生成 <i>01</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="国内 Listing" aria-selected="false">国内 Listing <i>05</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="拍摄精修" aria-selected="false">拍摄精修 <i>02</i></button>
           <button class="cat-chip" type="button" role="tab" data-group="独立站视觉" aria-selected="false">独立站视觉 <i>03</i></button>
+          <button class="cat-chip" type="button" role="tab" data-group="AIGC 广告视频" aria-selected="false">AIGC 广告视频 <i>04</i></button>
         </div>
         <button class="rail-next" id="railNext" type="button" aria-label="向右滑动分类">→</button>
         <button class="fold-all" id="foldAll" type="button" aria-expanded="false">
@@ -302,6 +303,44 @@
             </div>
           </div></div></div>
         </section>
+        <section class="cat-group" data-group="AIGC 广告视频">
+          <button class="cat-group-head" type="button" aria-expanded="false">
+            <span class="cg-index">07</span>
+            <span class="cg-name">AIGC 广告视频</span>
+            <span class="cg-count">04 支影片</span>
+            <span class="cg-chev">+</span>
+          </button>
+          <div class="cat-group-body"><div class="cg-inner"><div class="cg-grid">
+            <div class="mini-card video-card" data-video="assets/video/aigc-cup.mp4" data-title="NORDIC 保温杯 · AIGC 产品广告片" data-cat="AIGC 广告视频 · 10s" tabindex="0" role="button" aria-label="播放 NORDIC 保温杯 广告视频">
+              <div class="mini-frame">
+                <img src="assets/video/poster-aigc-cup.jpg" alt="NORDIC 保温杯 AIGC 广告片" loading="lazy">
+                <span class="mini-play">▶</span><span class="mini-dur">00:10</span><span class="mini-idx">VIDEO 01</span>
+              </div>
+              <div class="mini-cap"><b>NORDIC 保温杯</b><span>产品广告片</span></div>
+            </div>
+            <div class="mini-card video-card" data-video="assets/video/aigc-skincare.mp4" data-title="AURA LABS 精华油 · AIGC 产品广告片" data-cat="AIGC 广告视频 · 10s" tabindex="0" role="button" aria-label="播放 AURA LABS 精华油 广告视频">
+              <div class="mini-frame">
+                <img src="assets/video/poster-aigc-skincare.jpg" alt="AURA LABS 精华油 AIGC 广告片" loading="lazy">
+                <span class="mini-play">▶</span><span class="mini-dur">00:10</span><span class="mini-idx">VIDEO 02</span>
+              </div>
+              <div class="mini-cap"><b>AURA LABS 精华油</b><span>产品广告片</span></div>
+            </div>
+            <div class="mini-card video-card" data-video="assets/video/aigc-beanbag.mp4" data-title="AVELUNE 懒人沙发 · AIGC 产品广告片" data-cat="AIGC 广告视频 · 10s" tabindex="0" role="button" aria-label="播放 AVELUNE 懒人沙发 广告视频">
+              <div class="mini-frame">
+                <img src="assets/video/poster-aigc-beanbag.jpg" alt="AVELUNE 懒人沙发 AIGC 广告片" loading="lazy">
+                <span class="mini-play">▶</span><span class="mini-dur">00:10</span><span class="mini-idx">VIDEO 03</span>
+              </div>
+              <div class="mini-cap"><b>AVELUNE 懒人沙发</b><span>产品广告片</span></div>
+            </div>
+            <div class="mini-card video-card" data-video="assets/video/aigc-juicer.mp4" data-title="VELMORA 榨汁机 · AIGC 产品广告片" data-cat="AIGC 广告视频 · 10s" tabindex="0" role="button" aria-label="播放 VELMORA 榨汁机 广告视频">
+              <div class="mini-frame">
+                <img src="assets/video/poster-aigc-juicer.jpg" alt="VELMORA 榨汁机 AIGC 广告片" loading="lazy">
+                <span class="mini-play">▶</span><span class="mini-dur">00:10</span><span class="mini-idx">VIDEO 04</span>
+              </div>
+              <div class="mini-cap"><b>VELMORA 榨汁机</b><span>产品广告片</span></div>
+            </div>
+          </div></div></div>
+        </section>
       </div>
     </div>
   </section>
@@ -437,8 +476,11 @@
       <div class="lb-meta"><b id="lbTitle"></b><span id="lbCat"></span></div>
       <button class="lb-close" type="button" aria-label="关闭">✕</button>
     </div>
-    <div class="lightbox-body"><img id="lbImg" alt=""></div>
-    <div class="lightbox-foot">点击空白区域或按 Esc 关闭 · 长图可滚动查看</div>
+    <div class="lightbox-body">
+      <img id="lbImg" alt="">
+      <video id="lbVideo" controls playsinline preload="none"></video>
+    </div>
+    <div class="lightbox-foot" id="lbFoot">点击空白区域或按 Esc 关闭 · 长图可滚动查看</div>
   </div>
 </div>
 
